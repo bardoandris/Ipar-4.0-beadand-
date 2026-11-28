@@ -6,8 +6,8 @@
 %
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{olplainarticle}[06/12/2015, v1.0]
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[hungarian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[hungarian]{babel}
 
 \RequirePackage{ifthen}
 \RequirePackage{calc}
@@ -29,12 +29,12 @@
 \RequirePackage{booktabs}
 \RequirePackage{authblk}
 
-\RequirePackage[left=5cm,%
-                right=2cm,%
+\RequirePackage[left=2.5cm,%
+                right=2.5cm,%
                 top=2.25cm,%
                 bottom=2.25cm,%
                 headheight=12pt,%
-                letterpaper]{geometry}%
+                a4paper]{geometry}%
                 
 \RequirePackage[labelfont={bf,sf},%
                 labelsep=period,%

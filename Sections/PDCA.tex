@@ -1,0 +1,43 @@
+\section{A PDCA-ciklus holisztikus alkalmazása az irányítási rendszerekben}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{images/pdca_cycle_diagram.png}
+    \caption{PDCA ciklus a teljes MES-IoT hálózatra}
+    \label{fig:pdca}
+\end{figure}
+Az Ipar 4.0 és az adatalapú energiagazdálkodás kontextusában a PDCA (Plan--Do--Check--Act) ciklus nem csupán egy szakaszos, adminisztratív ellenőrzési eszköz, hanem a technológiai és szervezeti alrendszereket összefogó, zárt hurkú (\emph{closed-loop}) irányítási keretrendszer \cite{ikram2022integrating}. A Henkel-féle globális EMS/MES architektúrában az ISO 50001 energiagazdálkodási az IEC 62443 ipari kiberbiztonsági és az ISO 27001 információbiztonsági  szabványok közös, integrált PDCA-ciklusra épülnek.
+
+A klasszikus felfogásban a PDCA ciklus lépései időszakosak és manuálisak (például évente elvégzett belső auditok vagy havi rendszerességű mérőóra-leolvasások). Digitális környezetben azonban a ciklus dinamikája átalakul: a mérés és ellenőrzés (\emph{Check}), valamint a korrekció (\emph{Act}) részben vagy egészben automatizálódik . Ezért az irányítási rendszer feladata a meta-szintű vezérlés biztosítása: nem közvetlenül a fizikai beavatkozást szabályozza, hanem meghatározza azokat a kereteket, felelősségeket és korlátokat, amelyek mellett az automatizált és emberi döntések megszülethetnek .
+
+\subsection{1. Tervezés (Plan): Célok, kockázatok és az architektúra lehatárolása}
+A megtervezési szakaszban a szervezet kijelöli az energiagazdálkodási és kiberbiztonsági célokat, valamint az ezek elérését biztosító kontrollokat és felelősségi köröket:
+\begin{itemize}
+    \item \textbf{Szervezeti és irányítási dimenzió:} Az ISO 50001 5.2 fejezete szerinti energiapolitika közzététele, az energiateljesítmény-mutatók (EnPI) és az energetikai alapállapot (EnB) meghatározása \cite{iso50001}. Ezzel párhuzamosan az IEC 62443-3-2 alapján lehatárolják a vizsgált rendszert (\emph{System under Consideration -- SuC}), és meghatározzák a biztonsági zónákat és csatornákat (\emph{Zones \& Conduits}) \cite{iec62443}. Kijelölésre kerülnek a felelős szerepkörök: a Kockázatgazda (\emph{Risk Owner}), a Rendszergazda (\emph{System Owner}) és az Adatgazda (\emph{Data Owner}) .
+    \item \textbf{Technológiai támogatás:} A tervezést az ISO 8000-61 szerinti Adatgyűjtési Terv (\emph{Data Collection Plan}) támogatja, amely rögzíti a több mint 4000 IIoT szenzor elhelyezkedését, mintavételezési gyakoriságát és az ISA-95 szerinti adatintegrációs struktúrát \cite{iso8000, AVEVA2021}.
+\end{itemize}
+
+\subsection{2. Végrehajtás (Do): Operatív működtetés és védelmi kontrollok}
+A végrehajtási szakaszban a tervezett kontrollok és eljárásrendek az üzemi mindennapok részévé válnak:
+\begin{itemize}
+    \item \textbf{Szervezeti és irányítási dimenzió:} Szerepköralapú hozzáférés-kezelés (RBAC), többfaktoros hitelesítés (MFA), szigorú belső változáskezelési (\emph{Change Management}) protokollok és az operátori felülbírálatok eljárásrendjének fenntartása.
+    \item \textbf{Technológiai támogatás:} Az AVEVA System Platform és AVEVA Historian valós időben gyűjti és aggregálja a napi több mint 1 millió adatpontot. Az OT-hálózati kimaradások esetére helyi adatapufferezés biztosítja az adatfolytonosságot, miközben az energiaköltség-csökkentő beavatkozások előre jóváhagyott szabályozási profilok alapján futnak \cite{AVEVA2021}.
+\end{itemize}
+
+\subsection{3. Ellenőrzés (Check): Automatizált monitoring és Continuous Compliance}
+A mérés és értékelés szakasza Ipar 4.0 környezetben az időszakos auditokból a folyamatos ellenőrzésbe (\emph{Continuous Controls Monitoring -- CCM}) és a digitális bizonyítékgyűjtésbe megy át :
+\begin{itemize}
+    \item \textbf{Szervezeti és irányítási dimenzió:} Rendszeres belső auditok (ISO 50001 Cl 9.2, ISO 27001 Cl 9.2), valamint az ISO 8000 szerinti adatminőség-értékelés, amely garantálja, hogy az EnPI mutatók hiteles adatokon alapulnak \cite{iso50001, iso8000}.
+    \item \textbf{Technológiai támogatás:} Konfigurációeltolódás-észlelés (\emph{Configuration Drift Detection}), amely azonnal jelez, ha egy SCADA határérték vagy PLC beállítás eltér az engedélyezett alapállapottól; passzív OT-hálózati forgalomelemzés (NDR) és a téves mérési adatok (\emph{bad/stale data}) automatikus kiszűrése .
+\end{itemize}
+
+\subsection{4. Beavatkozás és fejlesztés (Act): Korrekció, fallback és vezetőségi átvizsgálás}
+Az ellenőrzési szakaszban feltárt eltérésekre a szervezet strukturált válaszreakciókat ad a folyamatos fejlesztés (\emph{Continual Improvement}) érdekében:
+\begin{itemize}
+    \item \textbf{Szervezeti és irányítási dimenzió:} A nemmegfelelőségek és helyesbítő intézkedések kezelése (ISO 50001 Cl 10.1), a manuális operátori felülbírálatok auditálási nyomvonalának (\emph{Audit Trail}) felülvizsgálata, valamint a vezetőségi átvizsgálás (ISO 50001 Cl 9.3) a \emph{Three Lines Model} keretei között \cite{iso50001}.
+    \item \textbf{Technológiai támogatás:} Rendellenes mérési adatok, kiberincidens vagy modellbizonytalanság esetén a rendszer automatikusan biztonsági állapotba (\emph{safe state / fallback}) kapcsol, felfüggeszti az autonóm beavatkozást, és emberi jóváhagyásra irányítja a folyamatot \cite{iso42001}.
+\end{itemize}
+
+\subsection{5. Működési feszültségek és az automatizált PDCA veszélyei}
+A PDCA-ciklus részleges automatizálása jelentős hatékonyságnövekedést eredményez, de új irányítási kockázatot is teremt: az automatizált hibaterjedést (\emph{automated error propagation}) . Ha a \emph{Check} szakasz kontrollogikája hibás (például egy elkalibrálódott szenzor túlterhelést jelez), a gépileg végrehajtott \emph{Act} beavatkozás felesleges erőforrás-lefoglalást vagy termeléskiesést idézhet elő . 
+
+Ez igazolja, hogy a technológiai helyesség nem egyenlő a helyes irányítással: a zárt hurkú PDCA-ciklus stabilitása megköveteli az emberi felügyelet (\emph{Human-on-the-loop}) és a kiberbiztonsági adatintegritás (IEC 62443 / ISO 27001) elválaszthatatlan integrációját az ISO 50001 energiagazdálkodási rendszerbe \cite{ ikram2022integrating}.

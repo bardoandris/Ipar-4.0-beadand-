@@ -1,0 +1,30 @@
+\section{Az energiairányítás mérési bizonyítékai}
+Az ISO 50001 olyan irányítási rendszert ír le, amely a szervezet energiateljesítményének folyamatos javítását szolgálja. A tervezés, végrehajtás, ellenőrzés és intézkedés ciklusa összeköti a vezetői célokat az üzem eredményével \cite{iso}. A Henkel által EMS-nek nevezett környezeti adatgyűjtő alkalmazás egy ilyen irányítási rendszer, az EnMS egyik eszköze. A mérés eredménye akkor válik irányítási információvá, amikor valaki értékeli az eltérést, intézkedik, majd ellenőrzi az intézkedés hatását. A történeti tanúsítás az ISO 50001 első kiadásának időszakára esett. A 2018-as kiadást a jelen elemzés fogalmi kereteként használom.
+
+\subsection{A jelentős energiafelhasználástól az alapállapotig}
+A Henkel egyik említett fejlesztési területe a mosópor porlasztva szárítása \cite{AVEVA2021}. A szárítás energiaigényét befolyásolhatja az elpárologtatandó víz tömege és a környezeti levegő állapota. Ugyanannyi késztermékhez így két műszakban eltérő hőmennyiség tartozhat. Az energetikai felülvizsgálatban először a rendszerhatárt rögzíteném. A szárító bemenetén mért hő és az egész gyár gázfogyasztása eltérő határokhoz tartozik. Ha egy másik folyamat ugyanarról a gőzvezetékről működik, akkor a főmérő önmagában kevés a szárító változásának kimutatására.
+
+Az energia-alapállapot ($E_B$) meghatározott referenciaidőszakra vonatkozó összehasonlítási alap. A kWh/t az energiateljesítmény egyik lehetséges mutatója ($E_{PI}$). Az alapidőszak kiválasztásához megvizsgálnám, hogy a termékválaszték, a karbantartási leállások és a terhelés lefedik-e a szokásos üzemállapotokat. Egy különösen jól kihasznált hónap túl szigorú összehasonlítási alapot adhat egy későbbi, sok rövid rendelést teljesítő hónaphoz. A változók kijelölése üzemi tudást igényel. A statisztikai összefüggés önmagában kevés ahhoz, hogy egy tényezőt a normalizálásban használjunk.
+
+\subsection{Számpélda két műszak összehasonlítására}
+Az alábbi saját példában egy gyártósor energiahatékonyságát értékelem. Az alapműszakban a villamosenergia-felhasználás 12\,000 kWh, a jóváhagyott késztermék tömege 100 t. Feltételezem, hogy a termékösszetétel és a működési feltételek összevethetők. A referenciaérték így 120 kWh/t. Az értékelt műszakban a termelés 110 tonna. Az alapértékkel számolt várható energia 13\,200 kWh, a hitelesített mérőállásokból számított tényleges érték 12\,540 kWh.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Mutató & Alapműszak & Értékelt műszak\\
+\midrule
+Termelt tömeg (t) & 100 & 110\\
+Villamos energia (kWh) & 12\,000 & 12\,540\\
+Fajlagos felhasználás (kWh/t) & 120 & 114\\
+\bottomrule
+\end{tabular}
+\end{center}
+A fajlagos javulás $(120-114)/120=5\%$. Az abszolút fogyasztás ugyanakkor 540 kWh-val, vagyis 4,5\%-kal nőtt. Az adott termeléshez tartozó becsült elkerült fogyasztás 660 kWh. E három szám közül az első a termékegységre jutó teljesítményt jellemzi, a második a ténylegesen mért terhelés változását, a harmadik egy feltevéshez kötött összehasonlítást. Ha jelentős az állandó alapfogyasztás, a mennyiséggel egyenesen arányos becslés torzíthat. Ilyenkor indokolt az állásidő energiaigényét külön mérni.
+
+Tegyük fel, hogy a második műszakból 600 kWh-nyi részfogyasztás hiányzik az adatarchívumban. A kimutatott mutató ekkor $\frac{11\,940}{110}=108{,}55$ kWh/t, ami a referenciához képest látszólag 9,55\%-os javulás. A rendszer csaknem kétszeres javulást jelezne ugyanarról a műszakról. A főmérő kezdő és záró állásának ellenőrzésével az összesített eltérés észlelhető. A hiányzó energia műszakon belüli időbeli eloszlását viszont csak további mérések alapján lehetne megállapítani.
+
+\subsection{A mérési döntés visszakövethetősége}
+A példában a hiányos időszakot a kimutatásban megjelölném. Megőrizném a nyers idősor változatát, az egyeztetés eredményét és a jóváhagyott korrekciót. Így egy későbbi auditon ugyanaz a mutató az akkori képlettel és az akkori adatállapottal újraszámítható. Hasonló eljárás indokolt, ha a mérő cseréjekor megváltozik az áttétel vagy a mértékegység. A későbbi helyes konfiguráció visszamenőleges alkalmazása a régi mérésekre újabb hibát okozhat.
+
+A mérőhely jegyzékében ezért az azonosító mellett a fizikai határt, a skálázást, az ellenőrzés dátumát, a felelőst és az érvényességi időt is feltüntetném. Az energetikus ellenőrizheti a számított fogyasztás fizikai értelmét. Az automatizálási mérnök igazolhatja, hogy a változás valóban a kijelölt időponttól lépett életbe. Ez a két ellenőrzés más-más hibát képes feltárni ugyanabban az adatsorban.

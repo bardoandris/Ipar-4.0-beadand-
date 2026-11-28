@@ -1,2 +1,55 @@
 \section{További vizsgált szempontok: Szervezeti kérdések}
-Egy ekkora horderejű rendszer mindennapi üzemeltetése és továbbfejlesztése fejlett szervezeti irányítási rendszert igényel. Ebből
+Egy ekkora horderejű rendszer mindennapi üzemeltetése és továbbfejlesztése fejlett szervezeti struktúrát követel, hogy a környezeti és energiagazdálkodási irányítást hatékonyan, biztonságosan és auditálhatóan lehessen üzemeltetni. Az alábbiakban a legfőbb szervezeti kockázatokat, felelősségi kérdéseket és döntési mechanizmusokat részletezzük:
+
+\subsection*{1. Döntési jogkörök és az automatizáció felülbírálata (Decision Rights \& Overriding)}
+Az Ipar 4.0 és az ISO 50001 szimbiózisában az EMS/MES rendszer automatizált vagy algoritmikus döntéseket hozhat a berendezések működési paramétereire vonatkozóan (például csúcsterhelés / Peak Shaving esetén lekapcsolhat vagy visszaszabályozhat bizonyos fogyasztókat) \cite{iso50001, ikram2022integrating}. 
+\begin{itemize}
+    \item \textbf{Konfliktushelyzet:} Mi történik akkor, ha az automatizált energia-optimalizáló rendszer leállítana egy hűtő- vagy kompresszorkört, de a termelésvezetőnek sürgős szállítási kötelezettsége van (például: \emph{„Két óra múlva jön a kamion, a gyártósornak mennie kell”})?
+    \item \textbf{Szervezeti kockázat:} Egyértelműen meghatározott döntési és eszkalációs protokoll hiányában vagy az operátorok szakszerűtlenül, egyéni akcióból bírálják felül a rendszert (megkerülve az energiatakarékossági logikát), vagy a szervezet cselekvésképtelenné válik a termelési és fenntarthatósági célok feszültségében.
+    \item \textbf{Megoldási elv:} A \emph{Human-on-the-loop} és a \emph{Meaningful Human Oversight} (értelmes emberi felügyelet) elvei alapján rögzíteni kell a felülbírálati jogköröket, és minden manuális beavatkozást automatikus naplózáshoz (\emph{Audit Trail}) kell kötni \cite{iso42001}.
+\end{itemize}
+
+\subsection*{2. Szerepkörök és felelősségmegosztás (Risk, System és Data Owner)}
+Egy komplex IT/OT architektúrában -- ahol az SAP ERP, az AVEVA MES, a SCADA és a PLC-k összekapcsolódnak -- a felelősség elosztottá válik. Ezért elengedhetetlen a tulajdonosi szerepkörök pontos lehatárolása:
+\begin{itemize}
+    \item \textbf{Data Owner (Adatgazda):} Ki felel a 4000+ IIoT szenzor mérési adatainak hitelességéért és az ISO 8000 szerinti adatminőségért? \cite{iso8000} (Az irányítási elvek alapján nem az IT-üzemeltető, hanem az adott termelési vagy energetikai terület felelős az adat üzleti jelentéséért)
+    \item \textbf{System Owner (Rendszergazda):} Ki felel az AVEVA digital backbone infrastruktúra folyamatos rendelkezésre állásáért és az IT/OT hálózati kapcsolatért? \cite{AVEVA2021}
+    \item \textbf{Risk Owner (Kockázatgazda):} Ki vállalja a felelősséget az energiaoptimalizálás közvetlen fizikai következményeiért (például gépkopás, OEE-ingadozás vagy átfutási idő változása) és az ISO 50001 EnPI mutatók eltolódásáért? \cite{iso31000}
+\end{itemize}
+
+\subsection*{3. Adatminőség, mérési hitelesség és data governance (ISO 8000 és ISO 50001)}
+Az ISO 50001 szabvány auditálhatóságának alapkövetelménye a mérési adatok hitelessége és visszakövethetősége (\emph{Data Collection Plan}):
+\begin{itemize}
+    \item \textbf{Szervezeti kockázat:} Ha egy szenzor meghibásodik, elkalibrálódik vagy hamis/stagnáló adatot küld (\emph{bad/stale data}), és a szervezetnél nincs definiálva a kalibrációk naplózása, az adatminőség-ellenőrzés és a hibás adatok korrekciójának hivatalos eljárása
+    \item \textbf{Megfelelőségi következmény:} A nem megbízható mérésekből származó energiagazdálkodási riportok miatt a vállalat elveszítheti az ISO 50001 tanúsítványát a belső vagy külső auditok során.
+\end{itemize}
+
+\subsection*{4. Keresztfunkcionális együttműködés és a 3 védelmi vonal (Three Lines Model)}
+Az IT (CISO / információbiztonság), az OT (üzemi mérnökség/termelés) és az Energiagazdálkodási részleg eltérő prioritásokkal működik (például IT: bizalmasság és sűrű frissítések; OT: folytonos rendelkezésre állás és fizikai biztonság).
+\begin{itemize}
+    \item \textbf{Szervezeti kockázat:} Ha a részlegek elszigetelten (silókban) működnek, a kiberbiztonsági frissítések leállási veszteségeket, vagy ellenkezőleg, a védtelenül hagyott OT eszközök kiberbehatolást és adatintegritási sérülést okozhatnak.
+    \item \textbf{Működési keret:} A Henkel-féle vállalati struktúrához illeszkedve a \emph{Three Lines Model}-t kell alkalmazni:
+    \begin{enumerate}
+        \item \emph{1st line (Operatív Menedzsment):} Üzemi mérnökök és operátorok, akik az eljárásokat napi szinten végrehajtják.
+        \item \emph{2nd line (Kockázatkezelés \& Compliance):} IT/OT kiberbiztonság (CISO), Energiagazdálkodási felelősök, akik megalkotják a szabályzatokat és ellenőrizik a kontrollokat.
+        \item \emph{3rd line (Belső Audit):} Független szervezeti egység, amely rendszeresen auditálja a teljes irányítási rendszer hatékonyságát a vezetőség felé.
+    \end{enumerate}
+\end{itemize}
+
+\subsection*{5. Folyamatos megfelelőség és változáskezelés (Continuous Compliance \& Change Management)}
+Egy dinamikusan változó Ipar 4.0 környezetben a szoftververziók, a PLC-programok és a felhasználói jogosultságok folyamatosan módosulnak:
+\begin{itemize}
+    \item \textbf{Szervezeti kockázat:} Ideiglenesen megadott, majd elfelejtett külső karbantartói hozzáférések (például OEM távoli VPN), vagy jóváhagyatlanul átírt SCADA határértékek.
+    \item \textbf{Szervezeti kontroll:} Szigorú belső változáskezelési (\emph{Change Management}) eljárásrend és automatizált kontroll-ellenőrzés (\emph{Continuous Controls Monitoring -- CCM}) bevezetése az ISO 27001, IEC 62443 és ISO 31000 szabványokkal összhangban .
+\end{itemize}
+
+\section{Javasolt Szervezeti Megoldások és Kontrollok}
+
+A szervezeti kockázatok kezelésére az alábbi integrált irányítási intézkedések javasoltak:
+\begin{enumerate}
+    \item \textbf{Integrált Irányítási Bizottság (IMS Committee):} Az IT/OT biztonsági, energiagazdálkodási és termelési vezető havi rendszerességű koordinációs ülése a közös célok és kockázatok felülvizsgálatára.
+    \item \textbf{Formalizált Változáskezelés (Change Approval Pipeline):} Minden PLC/SCADA paramétermódosításhoz kétlépcsős jóváhagyási és automatikus naplózási kötelezettség előírása.
+    \item \textbf{Kalibrációs és Adatminőségi Működési Szabályzat:} Az ISO 8000 szerinti adatminőségi mérések és a szenzorkalibrációk digitális nyilvántartása.
+\end{enumerate}
+
+\section{Következtetések}
