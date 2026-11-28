@@ -1,9 +1,6 @@
 \section{További vizsgált szempontok - Technológia}
 A fent bemutatott esettanulmány csak egy felülnézeti betekintést enged meg nekünk, így szükségesnek tartom kicsit közelebbről is megvizsgálni egy hasonló rendszer bevezetésének technológiai és szervezeti követelményét. Az EMS rendszer képes beavatkozni a gépek működési paramétereibe, ezért közvetlen anyagi károkat okozhat egy szándékosan, vagy véletlenül rosszul beállított gép. Ezen felül az egész rendszer üzemeltetése, karbantartása további kérdéseket vet fel.
 
-\subsection*{Kibertámadások}
-A kibertámadások az egyik módja annak, hogy nem megfelelő paraméterek kerüljenek a gyártásba. Mivel a legacy PLC-k és ipari rendszerek nincsenek és nem is lehetnek megfelelően védve a legmodernebb standardok szerint, ezért egy erre szakosodott rendszert kell alkalmazni az effajta kockázatok csökkentésére. Az IEC 62443 adhat egy megfelelő támpontot megfelelő biztonságos rendszerre. Ennek az alapja, hogy szétválasztjuk a vállalati gépeket funkció szerint zónákra (IT, OT, MES, stb.) , amik között az átjárást korlátozva megakadályozhatjuk, hogy egy sebezhetőséget kihasználva a támadók az egész belső hálózathoz hozzáférést.
-
 A Henkelnél folyó optimalizálás folyamatára én egy IEC 62443 egy "Zones and Conduit" elven működő IT/OT hálózati szegmentálást látok megvalósíthatónak. Látható volt a megvalósításról szóló dokumentumokban, hogy egy nagyon sokféle vezérlési folyamatot vonnak be egy mindent összefogó ernyő alá. Ez alapján magas a valószínűsége, hogy rendszert is szükséges hozzácsatolni, ami nem fog elégséges védelemmel rendelkezni a jogosulatlan hozzáférés ellen, ezért védelemre van szüksége ez ellen.
 \subsection*{Azonosított kibertámadási forgatókönyvek és sérülékenységek} 
 \subsubsection*{R1: Belső munkavállaló által elvégzett jogosulatlan paramétermódosítás} 
@@ -40,8 +37,6 @@ A kockázatok kezelésére a Henkel és az AVEVA architektúrájára a következ
 \end{itemize} 
 \item \textbf{ISO 50001 Adatintegritási Védelem:} Konfigurációeltolódás-figyelés (Configuration Drift Detection), amely azonnal riasztást ad, ha egy mérési paraméter eltér az engedélyezett alapállapottól (baseline). 
 \end{enumerate}
-\subsection*{Hozzáférési szabályok}
-Szintén nincs meghatározva, hogy milyen biztonsági szabályzatot követ a rendszer, ami meghatározná, hogy ki, miért, és hogyan férhet hozzá egy adott Zónához, rendszerhez. Hogyan lehet felosztani egy ekkora komplex rendszerben a jogköröket, és ki melyik működési egységért miben felelős?
 
 \begin{figure}
     \centering
@@ -49,7 +44,3 @@ Szintén nincs meghatározva, hogy milyen biztonsági szabályzatot követ a ren
     \caption{IT/OT Működési zónák működésének vázlata}
     \label{fig:proposal}
 \end{figure}
-\subsection*{Hibás adatok, adat minőség}
-Hogyan észleli, kezeli az automata rendszer, ha valamelyik érzékelő hibás adatokat küld?
-Hogy biztosítjuk, hogy a bemeneti adatok hitelesek?
-Ez a szempont az ISO 50001 szempontjából is kulcsfontosságú, hiszen az egyik követelménye a szabványnak a hiteles mérési adat, amiből vissza tudjuk ellenőrizni a saját elért energia-megtakarításainkat.
