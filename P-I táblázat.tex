@@ -1,0 +1,19 @@
+% A táblázat a kockázatelemzés módszertani részébe illeszthető.
+% A dokumentum tabularx és booktabs csomagjait használja.
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{cXX}
+        \toprule
+        \textbf{Szint} & \textbf{P -- Bekövetkezés valószínűsége} & \textbf{I -- Hatás a mérési adatokra} \\
+        \midrule
+        1 & Nagyon kis valószínűségű, ritka esemény. & Minimális hatás a mérési adatok hitelességére és minőségére. \\
+        2 & Kis valószínűségű esemény, évente legfeljebb néhány alkalommal fordul elő. & Kis mértékben rontja a mérési adatok minőségét. \\
+        3 & Közepes gyakorisággal bekövetkező esemény. & Jelentősen rontja a gyűjtött adatok minőségét. \\
+        4 & Gyakran bekövetkező esemény. & Súlyosan rontja a mérési adatok megbízhatóságát. \\
+        5 & Az üzemeltetés során szinte biztosan többször bekövetkező esemény. & Katasztrofális hatás: a mérési adatok széles körben használhatatlanná válnak, és nem alkalmasak megbízható döntések megalapozására. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{A kockázatértékelés valószínűségi és hatásskálája}
+    \label{tab:pi-skala}
+\end{table}

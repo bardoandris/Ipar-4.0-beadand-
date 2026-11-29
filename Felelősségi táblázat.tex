@@ -1,0 +1,19 @@
+% Javasolt felelősségmegosztás; a tényleges feladatkörök szervezetenként eltérhetnek.
+% A dokumentum tabularx és booktabs csomagjait használja.
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{XXX}
+        \toprule
+        \textbf{Szervezeti egység vagy szerepkör} & \textbf{Fő felelősség} & \textbf{Feladat mérési eltérés esetén} \\
+        \midrule
+        Automatizálási mérnökök & A mérők, vezérlők és mérési beállítások műszaki felügyelete. & A mérő és a konfiguráció ellenőrzése, a szükséges műszaki javítás elvégzése. \\
+        IT-osztály & A felhasználói jogosultságok és az informatikai biztonsági kontrollok kezelése. & A hozzáférések és naplók vizsgálata, szükség esetén az incidenskezelés támogatása. \\
+        Infrastruktúracsapat & Az adatgyűjtést kiszolgáló szerverek, hálózati kapcsolatok és mentések üzemeltetése. & Az adatgyűjtési vagy kapcsolati hiba elhárítása, szükség esetén az adatok helyreállítása. \\
+        Energetikai mérnökség & Az energiateljesítmény-mutatók és a mérési adatok szakmai értékelése. & Az eltérés energetikai értelmezése, a javított adatok és mutatók ellenőrzése. \\
+        Termelési osztály & A termelési adatok és az üzemi körülmények rendelkezésre bocsátása. & A műszak, a termékmennyiség és a rendkívüli üzemállapotok egyeztetése az energetikai mérnökséggel. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Javasolt felelősségmegosztás a mérési adatok kezelésében}
+    \label{tab:felelossegi-korok}
+\end{table}
