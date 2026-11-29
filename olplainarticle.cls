@@ -8,7 +8,6 @@
 \ProvidesClass{olplainarticle}[06/12/2015, v1.0]
 \usepackage[utf8]{inputenc}
 \usepackage[hungarian]{babel}
-
 \RequirePackage{ifthen}
 \RequirePackage{calc}
 \AtEndOfClass{\RequirePackage{microtype}}
@@ -39,8 +38,7 @@
 \RequirePackage[labelfont={bf,sf},%
                 labelsep=period,%
                 justification=raggedright]{caption}
-                
-\RequirePackage{biblatex}         
+                     
 %
 % headers and footers
 %
