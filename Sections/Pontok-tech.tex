@@ -7,7 +7,7 @@ A Henkelnél folyó optimalizálás folyamatára én egy IEC 62443 egy "Zones an
 \textbf{Leírás:} Egy belső operátor vagy karbantartó jogosulatlanul vagy nem jóváhagyott módon módosítja a PLC vezérlőlogikáját vagy a SCADA határértékeket. \\ \textbf{Következmény:} Sérül az ISO 50001 szerinti mérési adatintegritás, torzulnak az energiateljesítmény-mutatók (EnPI), és hibás automatizált korrekciók keletkeznek.
 \subsubsection*{R2: IT--OT átjárón (DMZ Conduit) keresztüli ransomware terjedés} 
 \textbf{Leírás:} Zsarolóvírus fertőzi meg a vállalati IT hálózatot, és a nem megfelelően szegmentált hálózati csatornákon (conduit) keresztül átterjed a MES/SCADA szerverekre. \\
-\textbf{Következmény:} A gyártósorok azonnali leállása, jelentős kieső termelési volumen és potenciális fizikai berendezéskárosodás.
+\textbf{Következmény:} Lehetséges következmény a gyártósorok leállása, termeléskiesés és bizonyos körülmények között a berendezések károsodása.
 \subsubsection*{R3: Öregedő (Legacy) HMI-k és PLC-k elleni támadás}
 \textbf{Leírás:} A csarnokokban működő, frissítésekkel nem rendelkező HMI terminálok vagy nem frissíthető PLC-k kompromittálása ismert sérülékenységek kihasználásával. \\
 \textbf{Következmény:} Lateral movement (oldalirányú terjedés) az OT hálózaton belül, folyamatkontroll elvesztése.
@@ -18,7 +18,7 @@ A Henkelnél folyó optimalizálás folyamatára én egy IEC 62443 egy "Zones an
 
  \begin{table}[h!] \centering \small \vspace{0.2cm} \begin{tabularx}{\textwidth}{lXcccX} \toprule \textbf{ID} & \textbf{Kockázati esemény} & \textbf{P} & \textbf{I} & \textbf{R} & \textbf{Lehetséges kontrollok}\\ 
  \midrule R1 & Belső jogosulatlan módosítás (PLC/SCADA) & 3 & 4 & \textbf{12} & RBAC, MFA, Active Directory OS csoportok, szigorú Audit Trail. \\
- R2 & IT/OT DMZ Ransomware terjedés & 2 & 5 & \textbf{10} & IEC 62443 Zone \& Conduit szegmentáció, Secure Gateway, adatdióda. \\
+ R2 & IT/OT DMZ Ransomware terjedés & 2 & 5 & \textbf{10} & IEC 62443 szerinti szegmentáció, biztonságos átjáró; egyirányú adatkapcsolat esetén adatdióda mérlegelése. \\
  R3 & Legacy HMI/PLC sérülékenység & 4 & 4 & \textbf{16} & Passzív NDR felügyelet, hálózati izoláció, Virtual Patching. \\
  R4 & IIoT szenzor mérési adatspoofing & 3 & 3 & \textbf{9} & OPC UA és MQTT over TLS titkosítás, Continuous Controls Monitoring (CCM). \\
  R5 & Külső OEM távoli hozzáférés visszaélés & 2 & 4 & \textbf{8} & JIT (Just-in-Time) hozzáférés, munkamenet-rögzítés, elszigetelt jump host. \\

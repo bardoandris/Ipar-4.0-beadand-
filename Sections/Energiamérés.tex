@@ -4,7 +4,7 @@ Az ISO 50001 olyan irányítási rendszert ír le, amely a szervezet energiatelj
 \subsection{A jelentős energiafelhasználástól az alapállapotig}
 A Henkel egyik említett fejlesztési területe a mosópor porlasztva szárítása \cite{AVEVA2021}. A szárítás energiaigényét befolyásolhatja az elpárologtatandó víz tömege és a környezeti levegő állapota, ezért ugyanannyi késztermékhez két műszakban eltérő hőmennyiség tartozhat. Az energetikai felülvizsgálatban először a rendszerhatárt rögzíteném: a szárító bemenetén mért hő és az egész gyár gázfogyasztása eltérő határokhoz tartozik. Ha egy másik folyamat ugyanarról a gőzvezetékről működik, a főmérő önmagában nem elegendő a szárító fogyasztásváltozásának kimutatására.
 
-Az energia-alapállapot ($E_B$) egy meghatározott referencia-időszakra vonatkozó összehasonlítási alap; az energiateljesítmény egyik lehetséges mutatója ($E_{PI}$) a kWh/t. Az alapidőszak kiválasztásakor megvizsgálnám, hogy a termékválaszték, a karbantartási leállások és a terhelés lefedik-e a szokásos üzemállapotokat. Egy különösen jól kihasznált hónap túl szigorú összehasonlítási alapot adhat egy későbbi, sok rövid rendelést teljesítő hónaphoz. A változók kijelölése ezért üzemi tudást igényel: a statisztikai összefüggés önmagában kevés ahhoz, hogy egy tényezőt a normalizálásban használjunk.
+Az energia-alapállapot ($E_B$) egy meghatározott referencia-időszakra vonatkozó összehasonlítási alap; az energiateljesítmény egyik lehetséges mutatója (EnPI) a kWh/t. Az alapidőszak kiválasztásakor megvizsgálnám, hogy a termékválaszték, a karbantartási leállások és a terhelés lefedik-e a szokásos üzemállapotokat. Egy különösen jól kihasznált hónap túl szigorú összehasonlítási alapot adhat egy későbbi, sok rövid rendelést teljesítő hónaphoz. A változók kijelölése ezért üzemi tudást igényel: a statisztikai összefüggés önmagában kevés ahhoz, hogy egy tényezőt a normalizálásban használjunk.
 
 \subsection{Számpélda két műszak összehasonlítására}
 Az alábbi saját példában egy gyártósor energiahatékonyságát értékelem. Az alapműszakban a villamosenergia-felhasználás 12\,000 kWh, a jóváhagyott késztermék tömege 100 t, így a referenciaérték 120 kWh/t. Feltételezem, hogy a termékösszetétel és a működési feltételek összevethetők. Az értékelt műszakban a termelés 110 tonna: az alapértékkel számolt várható energia 13\,200 kWh, a hitelesített mérőállásokból számított tényleges érték pedig 12\,540 kWh.
@@ -33,28 +33,28 @@ A mérőhely jegyzékében ezért az azonosító mellett a fizikai határt, a sk
 Az alábbi elemzés a mérőtől az adatgyűjtésen át a fajlagos mutató elkészítéséig vizsgálja a mérési láncot. A Henkel esettanulmánya a fogyasztási adatok központi értékelését ismerteti \cite{AVEVA2021}; a felsorolt hibák azonban lehetséges forgatókönyvek, nem a vállalatnál igazolt események. A sorrend minőségi becslés: a tényleges gyakoriság és súlyosság telephelyi adatok nélkül nem állapítható meg.
   \subsubsection*{R1: Hiányzó vagy ismétlődő adatok.} 
     \textbf{Leírás:} Mérő-, hálózati vagy adatgyűjtő-hiba miatt időszakok eshetnek ki, illetve visszatöltéskor egyes értékek megkettőződhetnek.\\
-    \textbf{Következmény:}A hiányzó fogyasztás a fenti példában túl kedvező mutatót eredményez.\\
-    \textbf{Lehetséges kontroll intézkedés:} Az adatgazda ellenőrizheti az idősor folytonosságát és a főmérővel való egyezést; az üzemeltető kipróbálhatja a helyi puffer és a visszatöltés működését. A nem igazolt adatokat a rendezésig jelölni kell.
+    \textbf{Következmény:} A hiányzó fogyasztás a fenti példában túl kedvező mutatót eredményez.\\
+    \textbf{Lehetséges kontrollintézkedés:} Az adatgazda ellenőrizheti az idősor folytonosságát és a főmérővel való egyezést; az üzemeltető kipróbálhatja a helyi puffer és a visszatöltés működését. A nem igazolt adatokat a rendezésig jelölni kell.
     \subsubsection*{R2: Mérési és konfigurációs hiba.}
     \textbf{Leírás:} A mérő pontatlansága, a hibás áttétel, mértékegység vagy mérőcsere utáni rossz beállítás.\\
     \textbf{Következmény:} A fenti hiba tartósan torzíthatja a fogyasztást, rontva a gyűjtött adatpontok hitelességét.\\
-    \textbf{Lehetséges kontroll intézkedés:}    
+    \textbf{Lehetséges kontrollintézkedés:}
     Az energetikus a kalibrálási vagy ellenőrzési dokumentumokat és az összehasonlító mérés eredményét vizsgálhatja; az automatizálási mérnök a beállításokat és azok érvényességi idejét ellenőrizheti.
 % \subsubsection*{Nem összevethető adatok.}
 %    \textbf{Leírás:} Eltérő mérési határ, termékmennyiség vagy műszakidő esetén a kWh/t változása nem feltétlenül jelent teljesítményváltozást. A mérőhelyek és a termelési adatok egyeztetése, az időbélyegek ellenőrzése, valamint az összehasonlítás feltételeinek dokumentálása csökkentheti a félreértelmezés kockázatát. Az összevetést az energetikus és a termelési felelős közösen hagyhatja jóvá.
     \subsubsection*{R3: Jogosulatlan vagy véletlen módosítás.} 
     \textbf{Leírás:} Ha valaki megváltoztatja a mérő beállításait, az adatokat vagy a mutató skálázását.\\
     \textbf{Következmény:} A hibás eredmény megalapozatlan döntéshez vezethet.\\
-    \textbf{Lehetséges kontroll intézkedés:} A jogosultságok korlátozása, a változások naplózása és a módosítások független felülvizsgálata segítheti a felismerést. A tényleges hozzáférési lehetőségek a rendszer kialakításától függenek.
+    \textbf{Lehetséges kontrollintézkedés:} A jogosultságok korlátozása, a változások naplózása és a módosítások független felülvizsgálata segítheti a felismerést. A tényleges hozzáférési lehetőségek a rendszer kialakításától függenek.
     \subsubsection*{R4: Elmaradó ellenőrzés vagy tisztázatlan felelősség.}
     \textbf{Leírás:} Az észlelt mérési eltéréseknek nincs kijelölt gazdája.\\
     \textbf{Következmény:} A hibás adatok tartósan bekerülhetnek a jelentésekbe.\\
-    \textbf{Lehetséges kontroll intézkedés:} Az energetikai és az automatizálási felelős feladatainak rögzítése, az eltérések nyomon követése és a javítás jóváhagyása teszi számonkérhetővé a folyamatot.
+    \textbf{Lehetséges kontrollintézkedés:} Az energetikai és az automatizálási felelős feladatainak rögzítése, az eltérések nyomon követése és a javítás jóváhagyása teszi számonkérhetővé a folyamatot.
 
  \begin{table}[h!] \centering \small \vspace{0.2cm} \begin{tabularx}{\textwidth}{lXcccX} \toprule \textbf{ID} & \textbf{Kockázati esemény} & \textbf{P} & \textbf{I} & \textbf{R} & \textbf{Lehetséges kontrollok}\\ 
 		\midrule R1 & Hiányzó vagy ismétlődő adatok & 4 & 2 & \textbf{8} &  Mérési idősor folytonosságának ellenőrzése, hibás adatok megjelölése\\
 		R2 & Mérési konfigurációs hiba & 3 & 4 & \textbf{12} & Mérési és kalibrációs jegyzőkönyvek, rendszer konfiguráció kontrollálása \\
-		R3 & Jóvá nem hagyott módosítás & 3 & 5 & \textbf{15} &  Módosítások logolása, és függettlen auditálása\\
+		R3 & Jóvá nem hagyott módosítás & 3 & 5 & \textbf{15} &  Módosítások naplózása és független auditálása\\
 		R4 & Nem meghatározott felelősségi körök& 3 & 4 & \textbf{12} &  Felelősségi körök rögzítése mind energetikai, mind automatizálási szempontból \\
 		\bottomrule
 	\end{tabularx} 

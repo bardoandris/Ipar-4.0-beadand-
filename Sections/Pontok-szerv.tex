@@ -20,8 +20,8 @@ Egy komplex IT/OT architektúrában -- ahol az SAP ERP, az AVEVA MES, a SCADA é
 \subsection*{3. Adatminőség, mérési hitelesség és data governance (ISO 8000 és ISO 50001)}
 Az ISO 50001 szabvány auditálhatóságának alapkövetelménye a mérési adatok hitelessége és visszakövethetősége (\emph{Data Collection Plan}):
 \begin{itemize}
-    \item \textbf{Szervezeti kockázat:} Ha egy szenzor meghibásodik, elkalibrálódik vagy hamis/stagnáló adatot küld (\emph{bad/stale data}), és a szervezetnél nincs definiálva a kalibrációk naplózása, az adatminőség-ellenőrzés és a hibás adatok korrekciójának hivatalos eljárása
-    \item \textbf{Megfelelőségi következmény:} A nem megbízható mérésekből származó energiagazdálkodási riportok miatt a vállalat elveszítheti az ISO 50001 tanúsítványát a belső vagy külső auditok során.
+    \item \textbf{Szervezeti kockázat:} Ha egy szenzor meghibásodik, elkalibrálódik vagy hamis/stagnáló adatot küld (\emph{bad/stale data}), és a szervezetnél nincs definiálva a kalibrációk naplózása, az adatminőség-ellenőrzés és a hibás adatok korrekciójának hivatalos eljárása, a hibák tartósan torzíthatják a jelentéseket.
+    \item \textbf{Megfelelőségi következmény:} A nem megbízható mérésekből készített jelentések audit során nemmegfelelőséghez vezethetnek. A feltárt hiányosságokat a szervezetnek kezelnie kell; a tanúsításra gyakorolt következményeket a tanúsító szervezet az eset körülményei és a vonatkozó eljárás alapján értékeli.
 \end{itemize}
 
 \subsection*{4. Keresztfunkcionális együttműködés és a 3 védelmi vonal (Three Lines Model)}
@@ -48,7 +48,7 @@ Egy dinamikusan változó Ipar 4.0 környezetben a szoftververziók, a PLC-progr
 A szervezeti kockázatok kezelésére az alábbi integrált irányítási intézkedések javasoltak:
 \begin{enumerate}
     \item \textbf{Integrált Irányítási Bizottság (IMS Committee):} Az IT/OT biztonsági, energiagazdálkodási és termelési vezető havi rendszerességű koordinációs ülése a közös célok és kockázatok felülvizsgálatára.
-    \item \textbf{Formalizált Változáskezelés (Change Approval Pipeline):} Minden PLC/SCADA paramétermódosításhoz kétlépcsős jóváhagyási és automatikus naplózási kötelezettség előírása.
+    \item \textbf{Formalizált Változáskezelés (Change Approval Pipeline):} A PLC/SCADA paramétermódosítások kockázatarányos jóváhagyása és naplózása; a sürgős üzemi beavatkozásokra külön eljárás és utólagos felülvizsgálat meghatározása.
     \item \textbf{Kalibrációs és Adatminőségi Működési Szabályzat:} Az ISO 8000 szerinti adatminőségi mérések és a szenzorkalibrációk digitális nyilvántartása.
 \end{enumerate}
 
